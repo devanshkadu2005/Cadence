@@ -1,0 +1,67 @@
+# ---------------------------------------------------------------------------
+# SECRETS - nothing here may ever be committed
+# ---------------------------------------------------------------------------
+# Release signing. Losing these means never being able to update the app;
+# leaking them means someone else can publish as you.
+keystore.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+*.pepk
+
+# Local SDK paths and machine-specific config
+local.properties
+
+# Credentials that tend to appear in Android projects
+google-services.json
+secrets.properties
+*.env
+.env
+.env.*
+
+# ---------------------------------------------------------------------------
+# Build output
+# ---------------------------------------------------------------------------
+build/
+app/build/
+.gradle/
+.kotlin/
+captures/
+out/
+
+# Never commit binaries - APKs are published as GitHub Releases instead
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# ---------------------------------------------------------------------------
+# IDE
+# ---------------------------------------------------------------------------
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# ---------------------------------------------------------------------------
+# Native build
+# ---------------------------------------------------------------------------
+.externalNativeBuild/
+.cxx/
+obj/
+
+# ---------------------------------------------------------------------------
+# OS noise
+# ---------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------------------
+# Logs and scratch
+# ---------------------------------------------------------------------------
+*.log
+*.hprof
+/tmp/
