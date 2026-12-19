@@ -22,6 +22,7 @@ import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -267,19 +268,30 @@ fun SettingsScreen(
                             modifier = Modifier.fillMaxWidth(),
                         ) { Text("Sign in with Google") }
                     } else {
+                        // null = no question open, true = restore, false = back up
+                        var confirmRestore by remember { mutableStateOf<Boolean?>(null) }
+                        fun withDrive(action: () -> Unit) {
+                            activity?.let { act ->
+                                viewModel.ensureDriveAccess(
+                                    activity = act,
+                                    onNeedsConsent = { pending ->
+                                        consentLauncher.launch(
+                                            IntentSenderRequest.Builder(pending.intentSender).build(),
+                                        )
+                                    },
+                                    onReady = action,
+                                )
+                            }
+                        }
+
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Button(
                                 onClick = {
-                                    activity?.let { act ->
-                                        viewModel.ensureDriveAccess(
-                                            activity = act,
-                                            onNeedsConsent = { pending ->
-                                                consentLauncher.launch(
-                                                    IntentSenderRequest.Builder(pending.intentSender).build(),
-                                                )
-                                            },
-                                            onReady = { viewModel.backupNow() },
-                                        )
+                                    // Never synced from this phone: Drive may hold a fuller backup.
+                                    if (profile?.lastSyncedAt == null) {
+                                        confirmRestore = false
+                                    } else {
+                                        withDrive { viewModel.backupNow() }
                                     }
                                 },
                                 enabled = !sync.isBusy,
@@ -287,22 +299,40 @@ fun SettingsScreen(
                             ) { Text("Back up") }
 
                             OutlinedButton(
-                                onClick = {
-                                    activity?.let { act ->
-                                        viewModel.ensureDriveAccess(
-                                            activity = act,
-                                            onNeedsConsent = { pending ->
-                                                consentLauncher.launch(
-                                                    IntentSenderRequest.Builder(pending.intentSender).build(),
-                                                )
-                                            },
-                                            onReady = { viewModel.restoreNow() },
-                                        )
-                                    }
-                                },
+                                onClick = { confirmRestore = true },
                                 enabled = !sync.isBusy,
                                 modifier = Modifier.weight(1f),
                             ) { Text("Restore") }
+                        }
+
+                        confirmRestore?.let { restore ->
+                            AlertDialog(
+                                onDismissRequest = { confirmRestore = null },
+                                title = { Text(if (restore) "Restore from Drive?" else "Back up to Drive?") },
+                                text = {
+                                    Text(
+                                        if (restore) {
+                                            "The data on this phone is replaced with your Drive backup."
+                                        } else {
+                                            "This phone hasn't synced yet. If Drive already has a backup, " +
+                                                "it is replaced with what's on this phone."
+                                        },
+                                    )
+                                },
+                                confirmButton = {
+                                    TextButton(
+                                        onClick = {
+                                            confirmRestore = null
+                                            withDrive {
+                                                if (restore) viewModel.restoreNow() else viewModel.backupNow()
+                                            }
+                                        },
+                                    ) { Text(if (restore) "Restore" else "Back up") }
+                                },
+                                dismissButton = {
+                                    TextButton(onClick = { confirmRestore = null }) { Text("Cancel") }
+                                },
+                            )
                         }
                         Spacer(Modifier.height(8.dp))
                         Text(

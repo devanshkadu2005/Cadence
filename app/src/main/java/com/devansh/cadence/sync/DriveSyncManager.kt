@@ -68,12 +68,17 @@ class DriveSyncManager(
     }
 
     /** Uploads a fresh snapshot of everything the current owner has locally. */
-    suspend fun push(accessToken: String): Result<Unit> = withContext(Dispatchers.IO) {
+    suspend fun push(accessToken: String, automatic: Boolean = false): Result<Unit> = withContext(Dispatchers.IO) {
         runCatching {
+            val existingId = session.driveFileId ?: findBackupFileId(accessToken)
+            // A phone that has never backed up or restored (a new one, say) must not
+            // overwrite an existing backup on its own. The Back up button asks first.
+            if (automatic && existingId != null && repository.lastSyncedAt() == null) {
+                return@runCatching
+            }
+
             val snapshot = repository.exportSnapshot().copy(exportedAt = System.currentTimeMillis())
             val payload = json.encodeToString(DataSnapshot.serializer(), snapshot)
-
-            val existingId = session.driveFileId ?: findBackupFileId(accessToken)
 
             if (existingId == null) {
                 createFile(accessToken, payload)?.also { session.driveFileId = it }

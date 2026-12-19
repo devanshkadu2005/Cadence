@@ -24,7 +24,8 @@ class SessionManager(context: Context) {
     }
 
     fun signOut() {
-        prefs.edit().remove(KEY_OWNER).apply()
+        // The next account has its own Drive file.
+        prefs.edit().remove(KEY_OWNER).remove(KEY_DRIVE_FILE).apply()
         _ownerId.value = LOCAL_OWNER_ID
     }
 

@@ -1,6 +1,7 @@
 package com.devansh.cadence.data
 
 import androidx.compose.runtime.Immutable
+import androidx.room.withTransaction
 import com.devansh.cadence.domain.DefaultSeed
 import com.devansh.cadence.domain.DefaultSplits
 import com.devansh.cadence.domain.MacroContribution
@@ -203,6 +204,8 @@ class CadenceRepository(
             ),
         )
     }
+
+    suspend fun lastSyncedAt(): Long? = profileDao.profileOnce(ownerId)?.lastSyncedAt
 
     suspend fun markSynced(at: Long) {
         profileDao.profileOnce(ownerId)?.let { profileDao.upsert(it.copy(lastSyncedAt = at)) }
@@ -712,9 +715,18 @@ class CadenceRepository(
         )
     }
 
-    /** Replaces all local data for the current owner with a downloaded snapshot. */
-    suspend fun importSnapshot(snapshot: DataSnapshot) {
-        val owner = ownerId
+    /**
+     * The first time an account is used on this phone, it starts with a copy of
+     * what was entered while signed out. Call before switching to the account.
+     */
+    suspend fun adoptSignedOutData(owner: String) {
+        if (!session.isSignedIn && profileDao.profileOnce(owner) == null) {
+            importSnapshot(exportSnapshot(), owner)
+        }
+    }
+
+    /** Replaces all local data for [owner] with a snapshot, such as a Drive backup. */
+    suspend fun importSnapshot(snapshot: DataSnapshot, owner: String = ownerId) = db.withTransaction {
         db.clearOwnerData(owner)
 
         snapshot.profile?.let { profileDao.upsert(it.copy(ownerId = owner)) }

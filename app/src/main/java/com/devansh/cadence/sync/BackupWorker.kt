@@ -38,7 +38,7 @@ class BackupWorker(
         // approved the drive.appdata scope once.
         val token = app.syncManager.silentAccessToken() ?: return Result.retry()
 
-        return app.syncManager.push(token).fold(
+        return app.syncManager.push(token, automatic = true).fold(
             onSuccess = { Result.success() },
             onFailure = { Result.retry() },
         )

@@ -174,6 +174,7 @@ class SettingsViewModel(
             try {
                 syncManager.authManager.signIn(activity)
                     .onSuccess { account ->
+                        repository.adoptSignedOutData(account.id)
                         sessionManager.signIn(account.id)
                         repository.linkGoogleAccount(
                             account.id,
