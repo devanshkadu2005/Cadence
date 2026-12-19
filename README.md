@@ -88,6 +88,20 @@ without it. To enable it, see [docs/SYNC_SETUP.md](docs/SYNC_SETUP.md).
 
 For release builds and sharing, see [docs/SHARE_APK.md](docs/SHARE_APK.md).
 
+## Releasing an update
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\release.ps1
+```
+
+Bumps the version, builds, installs to your phone, waits for you to confirm it
+works, then commits, tags, pushes and publishes a GitHub Release with the APK
+attached.
+
+The published APK is the exact binary you tested. That is deliberate: building
+in CI would publish a different build than the one verified, and would require
+the signing keystore to be uploaded to GitHub Secrets.
+
 ## Project layout
 
 ```
