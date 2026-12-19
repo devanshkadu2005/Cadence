@@ -13,7 +13,7 @@ object LegalText {
 
     const val PRIVACY_POLICY = """
 Cadence — Privacy Policy
-Last updated: August 2026
+Last updated: December 2026
 
 THE SHORT VERSION
 
@@ -36,7 +36,9 @@ If you sign in with Google, additionally:
 
 WHERE IT GOES
 
-Nowhere, unless you turn on backup.
+Cadence sends it nowhere unless you turn on backup. Separately, if Android's
+own backup is switched on for your phone, Android may copy the app's data to
+your Google Account.
 
 If you sign in and use backup, a copy of the above is written to the
 appDataFolder of YOUR Google Drive. This is a private, per-app folder:
@@ -72,6 +74,8 @@ their data.
 DELETING YOUR DATA
 
   • On-device data: uninstall the app, or clear its storage in Android Settings
+  • Android's own backup may hold a copy too: manage it in your phone's
+    backup settings
   • Drive backup: sign in to your Google account, go to
     Drive settings → Manage apps → Cadence → Delete hidden app data
   • Revoke access entirely: myaccount.google.com → Security →

@@ -3,11 +3,10 @@ package com.devansh.cadence.sync
 /**
  * Google Cloud OAuth configuration.
  *
- * Cadence ships with a placeholder so the project always compiles and runs.
- * Until a real Web client ID is pasted in here, Settings shows sync as
- * "not configured" and every sync action is disabled — nothing crashes.
- *
- * To enable sync, see SYNC_SETUP.md in the project root.
+ * The client ID below belongs to the author's Google project. A client ID is not
+ * a secret: Google only accepts it from builds signed with a key registered to
+ * that project. To use sync in your own build, replace it with yours, as
+ * described in docs/SYNC_SETUP.md.
  */
 object GoogleConfig {
 

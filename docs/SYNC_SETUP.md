@@ -131,7 +131,7 @@ Open:
 app/src/main/java/com/devansh/cadence/sync/GoogleConfig.kt
 ```
 
-Replace the placeholder:
+Replace the client ID that is there (it is mine):
 
 ```kotlin
 const val WEB_CLIENT_ID = "REPLACE_WITH_YOUR_WEB_CLIENT_ID.apps.googleusercontent.com"
@@ -201,6 +201,6 @@ from the consent screen (Step 3).
 **Worked last week, now asks me to sign in again**
 Expected in Testing mode — tokens expire after 7 days.
 
-**Nothing happens and Settings still says "not configured"**
-The placeholder is still in `GoogleConfig.kt`, or the build wasn't rebuilt after
+**Sign-in fails in your own build**
+`GoogleConfig.kt` still has my client ID, or the build wasn't rebuilt after
 editing it.

@@ -3,8 +3,6 @@
 An Android app for tracking meals, supplements, gym sessions and spending —
 built for daily personal use, with no server and no account required.
 
-[![Download APK](https://img.shields.io/badge/Download-APK-4CA771?style=for-the-badge&logo=android&logoColor=white)](https://github.com/devanshkadu2005/Cadence/releases/latest)
-
 ---
 
 ## What it does
@@ -44,8 +42,8 @@ See [PRIVACY_POLICY.md](PRIVACY_POLICY.md).
 
 ## Install
 
-Download the APK from
-[Releases](https://github.com/devanshkadu2005/Cadence/releases/latest).
+No APK has been published yet, so build it from source (below). To install a
+built APK:
 
 Android will warn about installing outside the Play Store — expected for any
 sideloaded app:
@@ -80,11 +78,15 @@ cd Cadence
 ./gradlew assembleDebug
 ```
 
+Needs the Android SDK and Java 17 to 21. The Java bundled with recent Android
+Studio is too new for this Gradle version, so point `JAVA_HOME` at 17 or 21.
+
 Open in Android Studio and hit Run, or `./gradlew installDebug` with a device
 connected.
 
-Google sign-in is disabled until configured — the app builds and runs fine
-without it. To enable it, see [docs/SYNC_SETUP.md](docs/SYNC_SETUP.md).
+The app works without signing in. The Google client ID in the code is mine, and
+Google only accepts it from builds signed with my key. To use sync in your own
+build, set up your own: [docs/SYNC_SETUP.md](docs/SYNC_SETUP.md).
 
 For release builds and sharing, see [docs/SHARE_APK.md](docs/SHARE_APK.md).
 
@@ -128,4 +130,5 @@ app/src/main/java/com/devansh/cadence/
 
 ## Licence
 
-[MIT](LICENSE)
+[MIT](LICENSE). The bundled Manrope and Quicksand fonts are under the SIL Open
+Font Licence.

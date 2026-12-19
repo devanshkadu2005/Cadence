@@ -1,6 +1,6 @@
 # Cadence — Privacy Policy
 
-**Last updated: August 2026**
+**Last updated: December 2026**
 
 > This is the hosted copy. The same text is bundled inside the app at
 > `domain/LegalText.kt` and shown before sign-in. Keep the two in sync.
@@ -30,7 +30,9 @@ If you sign in with Google, additionally:
 
 ## Where it goes
 
-Nowhere, unless you turn on backup.
+Cadence sends it nowhere unless you turn on backup. Separately, if Android's
+own backup is switched on for your phone, Android may copy the app's data to
+your Google Account.
 
 If you sign in and use backup, a copy of the above is written to the
 `appDataFolder` of **your** Google Drive. This is a private, per-app folder:
@@ -68,6 +70,7 @@ their data.
 
 - **On-device data** — uninstall the app, or clear its storage in Android
   Settings → Apps → Cadence → Storage → Clear data
+- **Android backup** — Android's own backup may hold a copy too: manage it in your phone's backup settings
 - **Drive backup** — Google Drive → Settings → Manage apps → Cadence →
   Delete hidden app data
 - **Revoke access entirely** — [myaccount.google.com](https://myaccount.google.com)
