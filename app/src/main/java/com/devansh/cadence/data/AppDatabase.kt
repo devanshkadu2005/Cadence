@@ -24,7 +24,7 @@ import androidx.room.RoomDatabase
         HomeWidgetConfig::class,
     ],
     version = 3,
-    exportSchema = false,
+    exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun profileDao(): ProfileDao
@@ -46,9 +46,10 @@ abstract class AppDatabase : RoomDatabase() {
                 AppDatabase::class.java,
                 "cadence.db",
             )
-                // v1 was a single-user, fixed-preset schema that never shipped
-                // beyond the owner's device; there is no data worth migrating.
-                .fallbackToDestructiveMigration()
+                // Versions 1 and 2 never shipped beyond the owner's device, so those
+                // are wiped. From 3 on, a schema change needs a Migration: without
+                // one the app fails to open instead of deleting the user's data.
+                .fallbackToDestructiveMigrationFrom(1, 2)
                 .build()
                 .also { INSTANCE = it }
         }

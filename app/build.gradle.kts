@@ -11,6 +11,7 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
     id("org.jetbrains.kotlin.plugin.serialization")
     id("com.google.devtools.ksp")
+    id("androidx.room")
 }
 
 // Release signing credentials, kept out of version control. If the file is
@@ -21,6 +22,11 @@ val keystoreProperties = Properties().apply {
     if (propsFile.exists()) FileInputStream(propsFile).use { load(it) }
 }
 val hasReleaseKeystore = keystoreProperties.getProperty("storeFile") != null
+
+// Room writes each schema version here; migrations are written against it.
+room {
+    schemaDirectory("$projectDir/schemas")
+}
 
 android {
     namespace = "com.devansh.cadence"
@@ -131,6 +137,10 @@ dependencies {
     // matching the BOM below, and has the same hazeSource/hazeEffect API.
     // Only raise this once the AGP/compileSdk upgrade is done.
     implementation("dev.chrisbanes.haze:haze:1.2.2")
+
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.14.1")
+    testImplementation("androidx.test:core:1.6.1")
 
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
