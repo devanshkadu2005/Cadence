@@ -195,4 +195,3 @@ Write-Host ""
 Write-Host "Published." -ForegroundColor Green
 Write-Host "  https://github.com/devanshkadu2005/Cadence/releases/latest" -ForegroundColor White
 Write-Host ""
-Write-Host "The README download badge now points at this build." -ForegroundColor White

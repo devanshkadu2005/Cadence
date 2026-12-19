@@ -177,3 +177,17 @@ keytool -list -v -keystore cadence-release.jks -alias cadence
 # Confirm the APK is signed correctly
 apksigner verify --print-certs app/build/outputs/apk/release/app-release.apk
 ```
+
+## Releasing an update
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\release.ps1
+```
+
+Bumps the version, builds, installs to your phone, waits for you to confirm it
+works, then commits, tags, pushes and publishes a GitHub Release with the APK
+attached.
+
+The published APK is the exact binary you tested. That is deliberate: building
+in CI would publish a different build than the one verified, and would require
+the signing keystore to be uploaded to GitHub Secrets.
