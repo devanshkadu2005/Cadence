@@ -2,8 +2,9 @@
 
 An Android app for tracking meals, supplements, gym sessions and spending in one place.
 
-Demo video: TODO
-Screenshot: TODO
+![Cadence screens: home, meals, gym, muscle map and spending](docs/screens.jpg)
+
+The screenshots use made-up data.
 
 ## What it does
 
@@ -63,10 +64,8 @@ The Google client ID in the code is mine, and Google only accepts it from builds
 
 ## My role
 
-TODO: what you built, and what anyone else built.
+This is a solo project. I designed and built the app.
 
 ## Credits
-
-TODO: names of anyone who helped.
 
 Blur by [Haze](https://github.com/chrisbanes/haze). Fonts: Manrope and Quicksand (SIL Open Font Licence). Code under the [MIT licence](LICENSE).
