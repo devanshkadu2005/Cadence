@@ -2,9 +2,11 @@
 
 An Android app for tracking meals, supplements, gym sessions and spending in one place.
 
+https://github.com/user-attachments/assets/df77b819-e7df-46f3-a8cd-cc2df32600d9
+
 ![Cadence screens: home, meals, gym, muscle map and spending](docs/screens.jpg)
 
-The screenshots use made-up data.
+The video and screenshots use made-up data.
 
 ## What it does
 
